@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Easter Egg Hider Application</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --egg-yellow: #F7D84B;
+      --grass-green: #4CAF6F;
+      --sky: #E8F4F8;
+      --shell-pink: #F4A7B9;
+      --lavender: #C3A8E0;
+      --dark: #1E1B18;
+      --mid: #5C5349;
+      --light: #FFF8F0;
+      --border: #E0D5C5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--sky);
+      background-image:
+        radial-gradient(ellipse at 10% 0%, #d4f0c0 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 100%, #f9d9e8 0%, transparent 50%);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .egg-icon {
+      font-size: 52px;
+      display: block;
+      margin-bottom: 10px;
+      animation: wobble 2.5s ease-in-out infinite;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 42px);
+      color: var(--dark);
+      line-height: 1.15;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--grass-green);
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--mid);
+      font-weight: 300;
+    }
+
+    .card {
+      background: var(--light);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      max-width: 660px;
+      margin: 0 auto 24px;
+      animation: fadeUp 0.5s ease both;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+    }
+
+    .card:nth-child(2) { animation-delay: 0.05s; }
+    .card:nth-child(3) { animation-delay: 0.1s; }
+    .card:nth-child(4) { animation-delay: 0.15s; }
+    .card:nth-child(5) { animation-delay: 0.2s; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span.tag {
+      background: var(--egg-yellow);
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      color: #7A6200;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 500px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mid);
+      letter-spacing: 0.02em;
+    }
+
+    label .req { color: #E05555; margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="datetime-local"],
+    textarea,
+    select {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--dark);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--grass-green);
+      box-shadow: 0 0 0 3px rgba(76, 175, 111, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.5;
+    }
+
+    /* Radio / checkbox group */
+    .option-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .option-group label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--dark);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .option-group input[type="radio"],
+    .option-group input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--grass-green);
+    }
+
+    .option-group label:has(input:checked) {
+      border-color: var(--grass-green);
+      background: #EEF8F2;
+    }
+
+    /* Reference block */
+    .ref-block {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .ref-block h4 {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mid);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .add-ref-btn {
+      background: none;
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      color: var(--mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      padding: 10px 18px;
+      cursor: pointer;
+      width: 100%;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .add-ref-btn:hover {
+      border-color: var(--grass-green);
+      color: var(--grass-green);
+    }
+
+    /* Submit */
+    .submit-wrap {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto;
+      animation: fadeUp 0.5s 0.25s ease both;
+    }
+
+    .submit-btn {
+      background: var(--grass-green);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-style: italic;
+      padding: 16px 48px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(76,175,111,0.3);
+    }
+
+    .submit-btn:hover {
+      background: #3d9960;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(76,175,111,0.4);
+    }
+
+    .submit-btn:active { transform: translateY(0); }
+
+    .submit-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--mid);
+      font-weight: 300;
+    }
+
+    /* Success state */
+    #success-msg {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    #success-msg .big-egg { font-size: 64px; }
+    #success-msg h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin: 16px 0 8px;
+    }
+    #success-msg p { color: var(--mid); font-weight: 300; }
+
+    .error-msg {
+      font-size: 12px;
+      color: #E05555;
+      margin-top: 4px;
+      display: none;
+    }
+
+    input:invalid:not(:placeholder-shown) + .error-msg,
+    textarea:invalid:not(:placeholder-shown) + .error-msg {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="egg-icon">🥚</span>
+  <h1>Easter Egg Hider<br/><em>Official Application</em></h1>
+  <p>Please complete all required fields. We take our eggs seriously.</p>
+</header>
+
+<form id="appForm">
+
+  <!-- Personal Info -->
+  <div class="card">
+    <div class="section-title">🐣 Personal Info</div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="fullName">Full Name <span class="req">*</span></label>
+        <input type="text" id="fullName" name="fullName" placeholder="Jane Doe" required />
+      </div>
+      <div class="field">
+        <label for="age">Age <span class="req">*</span></label>
+        <input type="number" id="age" name="age" placeholder="18" min="18" max="99" required />
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="email">Email <span class="req">*</span></label>
+        <input type="email" id="email" name="email" placeholder="jane@email.com" required />
+      </div>
+      <div class="field">
+        <label for="phone">Phone <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" required />
+      </div>
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <div class="card">
+    <div class="section-title">🌸 Experience &amp; Style</div>
+
+    <div class="field" style="margin-bottom:20px;">
+      <label>Have you hidden easter eggs before? <span class="req">*</span></label>
+      <div class="option-group" id="experienceGroup">
+        <label><input type="radio" name="experience" value="Yes" required /> Yes</label>
+        <label><input type="radio" name="experience" value="No" /> No</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Describe your hiding style <span class="req">*</span></label>
+      <div class="option-group" id="styleGroup">
+        <label><input type="radio" name="hidingStyle" value="Too Easy" required /> 🍬 Too Easy</label>
+        <label><input type="radio" name="hidingStyle" value="Moderate" /> 🥚 Moderate</label>
+        <label><input type="radio" name="hidingStyle" value="Devious" /> 😈 Devious</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust -->
+  <div class="card">
+    <div class="section-title">🔒 Trustworthiness</div>
+    <div class="field">
+      <label for="trustStatement">Why should we trust you with our eggs? <span class="req">*</span></label>
+      <textarea id="trustStatement" name="trustStatement" placeholder="Convince us..." required></textarea>
+    </div>
+  </div>
+
+  <!-- References -->
+  <div class="card">
+    <div class="section-title">📋 References <span class="tag">Required</span></div>
+    <div id="refsContainer">
+      <div class="ref-block">
+        <h4>Reference #1</h4>
+        <div class="field-row">
+          <div class="field">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" name="ref1_name" placeholder="Reference's name" required />
+          </div>
+          <div class="field">
+            <label>Relationship <span class="req">*</span></label>
+            <input type="text" name="ref1_relationship" placeholder="e.g. Former employer" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Phone or Email <span class="req">*</span></label>
+          <input type="text" name="ref1_contact" placeholder="Phone number or email address" required />
+        </div>
+      </div>
+    </div>
+    <button type="button" class="add-ref-btn" onclick="addReference()">+ Add another reference</button>
+  </div>
+
+  <!-- Availability -->
+  <div class="card">
+    <div class="section-title">📅 Availability</div>
+    <div class="field">
+      <label for="availability">Preferred date &amp; time <span class="req">*</span></label>
+      <input type="datetime-local" id="availability" name="availability" required />
+    </div>
+  </div>
+
+</form>
+
+<!-- Submit -->
+<div class="submit-wrap">
+  <button type="button" class="submit-btn" onclick="submitForm()">Submit Application 🐰</button>
+  <p class="submit-note">Your info is only used to assess your egg-hiding credentials.</p>
+</div>
+
+<!-- Success -->
+<div id="success-msg">
+  <div class="big-egg">🥚🌷🐣</div>
+  <h2>Application received!</h2>
+  <p>We'll be in touch soon to discuss your egg-hiding credentials.</p>
+</div>
+
+<script>
+  // ─── CONFIGURATION ───────────────────────────────────────────────
+  // Replace with your Google Apps Script Web App URL after setup
+  const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_URL_HERE";
+  // ─────────────────────────────────────────────────────────────────
+
+  let refCount = 1;
+
+  function addReference() {
+    refCount++;
+    const container = document.getElementById("refsContainer");
+    const block = document.createElement("div");
+    block.className = "ref-block";
+    block.innerHTML = `
+      <h4>Reference #${refCount}</h4>
+      <div class="field-row">
+        <div class="field">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" name="ref${refCount}_name" placeholder="Reference's name" required />
+        </div>
+        <div class="field">
+          <label>Relationship <span class="req">*</span></label>
+          <input type="text" name="ref${refCount}_relationship" placeholder="e.g. Former employer" required />
+        </div>
+      </div>
+      <div class="field">
+        <label>Phone or Email <span class="req">*</span></label>
+        <input type="text" name="ref${refCount}_contact" placeholder="Phone number or email address" required />
+      </div>
+    `;
+    container.appendChild(block);
+  }
+
+  function submitForm() {
+    const form = document.getElementById("appForm");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+    const payload = {};
+    for (const [key, value] of data.entries()) {
+      payload[key] = value;
+    }
+
+    // Build references array for cleaner sheet output
+    const refs = [];
+    for (let i = 1; i <= refCount; i++) {
+      if (payload[`ref${i}_name`]) {
+        refs.push(`${payload[`ref${i}_name`]} (${payload[`ref${i}_relationship`]}) — ${payload[`ref${i}_contact`]}`);
+        delete payload[`ref${i}_name`];
+        delete payload[`ref${i}_relationship`];
+        delete payload[`ref${i}_contact`];
+      }
+    }
+    payload["references"] = refs.join(" | ");
+    payload["submittedAt"] = new Date().toLocaleString();
+
+    // Show loading state
+    const btn = document.querySelector(".submit-btn");
+    btn.textContent = "Submitting… 🥚";
+    btn.disabled = true;
+
+    fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    })
+    .then(() => {
+      form.style.display = "none";
+      document.querySelector(".submit-wrap").style.display = "none";
+      document.getElementById("success-msg").style.display = "block";
+    })
+    .catch(() => {
+      btn.textContent = "Submit Application 🐰";
+      btn.disabled = false;
+      alert("Something went wrong. Please try again!");
+    });
+  }
+</script>
+</body>
+</html>
